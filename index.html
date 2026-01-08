@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Selfie Prank - Entry</title>
+<style>
+  body { font-family: sans-serif; display: flex; justify-content: center; align-items: center; height: 100vh; background: #111; color: #fff; flex-direction: column; }
+  input { padding: 10px; margin: 10px 0; width: 250px; }
+  button { padding: 10px 20px; cursor: pointer; background: #ff3d00; border: none; color: #fff; font-size: 16px; }
+</style>
+</head>
+<body>
+<h2>Welcome! Get Complete Marrow & Prepladder Access</h2>
+<input type="text" id="name" placeholder="Enter Your Name">
+<input type="text" id="phone" placeholder="Enter Your Phone Number">
+<button onclick="nextPage()">Continue</button>
+
+<script>
+function nextPage() {
+    const name = document.getElementById('name').value.trim();
+    const phone = document.getElementById('phone').value.trim();
+    if(!name || !phone) { alert('Please enter both name and phone!'); return; }
+    // Save in localStorage
+    localStorage.setItem('userName', name);
+    localStorage.setItem('userPhone', phone);
+    // Go to selfie page
+    window.location.href = 'selfie.html';
+}
+</script>
+</body>
+</html>

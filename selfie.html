@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Selfie Capture</title>
+<style>
+  body { background: #111; color: #fff; font-family: sans-serif; text-align: center; padding: 20px; }
+  video { border: 2px solid #ff3d00; width: 300px; height: 400px; }
+  button { padding: 10px 20px; margin-top: 20px; font-size: 16px; cursor: pointer; background: #ff3d00; border: none; color: #fff; }
+</style>
+</head>
+<body>
+<h2>Take Your Selfie</h2>
+<video id="video" autoplay></video><br>
+<button onclick="takeSelfie()">Capture & Upload</button>
+
+<script type="module">
+// Firebase config from your project
+import { initializeApp } from "https://www.gstatic.com/firebasejs/10.3.0/firebase-app.js";
+import { getStorage, ref, uploadString, getDownloadURL } from "https://www.gstatic.com/firebasejs/10.3.0/firebase-storage.js";
+
+const firebaseConfig = {
+  apiKey: "AIzaSyBUVw2kw1sQXJol7IYV5Fnr0aGBL9U7PBU",
+  authDomain: "selfieprank-7c66a.firebaseapp.com",
+  projectId: "selfieprank-7c66a",
+  storageBucket: "selfieprank-7c66a.appspot.com",
+  messagingSenderId: "960125119948",
+  appId: "1:960125119948:web:08105f364fad688c93c169"
+};
+
+const app = initializeApp(firebaseConfig);
+const storage = getStorage(app);
+
+const video = document.getElementById('video');
+
+// Access camera
+navigator.mediaDevices.getUserMedia({ video: true })
+  .then(stream => { video.srcObject = stream; })
+  .catch(err => { alert('Camera access denied!'); });
+
+function takeSelfie() {
+    const canvas = document.createElement('canvas');
+    canvas.width = video.videoWidth;
+    canvas.height = video.videoHeight;
+    canvas.getContext('2d').drawImage(video, 0, 0);
+    const dataUrl = canvas.toDataURL('image/png');
+
+    const userName = localStorage.getItem('userName') || 'unknown';
+    const userPhone = localStorage.getItem('userPhone') || '0000';
+    const timestamp = Date.now();
+    const imageRef = ref(storage, `selfies/${userName}_${userPhone}_${timestamp}.png`);
+
+    uploadString(imageRef, dataUrl, 'data_url').then(async () => {
+        const url = await getDownloadURL(imageRef);
+        localStorage.setItem('selfieUrl', url);
+        alert('Selfie uploaded successfully!');
+        window.location.href = 'fun.html';
+    }).catch(err => { alert('Upload failed: ' + err); });
+}
+</script>
+</body>
+</html>

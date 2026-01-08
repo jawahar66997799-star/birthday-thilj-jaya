@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Just for Fun</title>
+<style>
+  body { background: #111; color: #fff; font-family: sans-serif; text-align: center; padding: 50px; }
+  img { border: 4px solid #ff3d00; max-width: 80%; margin-top: 20px; }
+  h1 { font-size: 2rem; color: #ff3d00; }
+</style>
+</head>
+<body>
+<h1>Just for Fun 🎉</h1>
+<p>Hello <span id="nameDisplay"></span>, your selfie is below!</p>
+<img id="selfieImg" src="" alt="Your Selfie">
+
+<script>
+document.getElementById('nameDisplay').textContent = localStorage.getItem('userName') || 'User';
+document.getElementById('selfieImg').src = localStorage.getItem('selfieUrl') || '';
+</script>
+</body>
+</html>
